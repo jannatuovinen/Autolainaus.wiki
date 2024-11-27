@@ -14,6 +14,7 @@ asetuksetDict = {
 Koodikatkelmassa on jotakin tietokantaan liittyviä asetuksia Python-sanakirjana. Kun tiedot tallenetaan levylle, **JSON** on kätevä esitystapa. Sanakirja voidaan muuttaa JSON-objektiksi. `json`-kirjaston avulla komennolla
 `asetuksetJson = json.dumps(asetuksetDict)`
 
+> :bulb: Pythonin JSON-kirjastosta löytyy myös `load()` ja `dump()`-metodit. Niille annetaan parametriksi käsiteltävän tiedoston nimi.
 Levylle kirjoittamisessa kannattaa hyödyntää `with`-rakennetta. Se huolehtii tiedoston sulkemisesta ja muistin vapauttamisesta tallennusoperaation jälkeen:
 
 ```python
@@ -30,3 +31,27 @@ with open('asetukset.json','rt') as settingsFile:
 ```
 
 Komennolla `json.loads()` muunnetaan JSON-pohjainen data takaisin Python-sanakirjaksi.
+
+## Tiedostomoodit
+
+Kun tiedosto avataan, käyttöjärjestelmälle on kerrottava avataanko se lukutilaan vai kirjoitustilaan. Jos se avataan kirjoitustilaan, käyttöjärjestelmä lukitsee tiedoston muilta käyttäjiltä tai ohjelmilta. Kirjoitustilassa lukitusta ei tehdä, mutta myös lukuoperaation päätyttyä tiedosto kannattaa sulkea. Edellisissä esimerkeissä käytettiin `with`-rakennetta tiedoston automaattiseen sulkemiseen käsittelyn jälkeen. Avaaminen ja sulkeminen voidaan myös tehdä ilman rakennetta.
+
+```python
+# Avataan tiedosto settings.txt kirjoitusta varten
+settingFile2 = open('settings.txt', 'wt')
+uudetAsetukset = 'Asetukset\nPalvelin: 10.66.0.3\n'
+settingFile2.write("Tyhjät asetukset:") # Kirjoitetaan uudet tiedot
+settingFile2.close() # Suljettava kirjoituksen jälkeen
+```
+
+Koodikatkelmassa `settings.txt`-tiedosto avataan kirjoitustilaan (w). Tiedosto on tekstitiedosto (t). `write()`-metodilla suoritetaan tiedostoon kirjoittaminen ja jotta tiedostoa voitaisiin käsitellä uudelleen esim. lukea, tiedosto suljetaan `close()`-metodilla. Avaus komennossa annettavat tila ja tiedostomuotojen lyheneteet ilmenevät seuraavasta taulukosta:
+
+| Kirjain | Merkitys |
+|---|---|
+`r` | lukutila | (read)
+`w` | kirjoitustila (write)
+`a` | lisäystila (append)
+`+` | avaamisen jälkeen tehdään useampia operaatioita, esim. `w+` ensin kirjoitetaan, sitten luetaan
+`t` | tiedoston sisältö on tekstiä, oletus voi jättää tarvittaessa pois
+`b` | tiedosto sisältää binääridataa, kuvat, äänet tms.
+
