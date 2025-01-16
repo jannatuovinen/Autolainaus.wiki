@@ -35,3 +35,49 @@ class MainWindow(QtWidgets.QMainWindow, Ui_MainWindow):
 Ohjelman alussa ladataan tarvittavat kirjastot ja moduulit, joiden joukossa on käännetty käyttöliittymä `mainWindow_ui.py`. Sem jälkeen määritellään luokka `MainWindow`. joka perii kahden eri luokan ominaisuudet ja metodit: `QMainWindow` on PySide:n luokka, joka pitää sisällään pääohjelman vaatimat toiminnot. `Ui_MainWindow`-luokka kuuluu käännettyyn käyttöliittymän ja tuo kaikki käyttöliittymän elementit pääohjelmaan.
 
 Varsinainen käyttöliittymä luodaan `MainWindow`-luokan olioihin ominaisuutena `self.ui = Ui_MainWindow()` komennolla, jossa kutsutaan käännetyn käyttöliittymän konstruktorimetodia. Käyttöliittymä ei kuitenkaan ole suoraan käytettävissä, vaan se aktivoidaan metodilla. `self.ui.setupUi(self)`
+
+## Käyttöliittymän toimintojen ohjelmointi
+
+Kun käyttäjä painaa hiiren painiketta tai käyttää näppäimistöä syntyy ns. **Event** (tapahtuma). Kun se yhdistetään käyttöliittymäelementtiin, jonka kohdalla se on tapahtunut saadaan ns. **Signal**(signaali). Sen tarkoituksena on aikaansaada jokin toiminto, joita Qt kutsuu nimellä **Slot**. Se on yksinkertaisesti metodi, jota kutsutaan, kuten seuraavassa esimerkissä on tehty (jatkoa edelliselle koodikatkelmalle):
+
+Esimerkissä käyttöliittymäelementin nimi on `tulostaPushButton` ja tapahtuma on `clicked` (hiiren 1-napin painallus).
+Se kutsuu metodia `updatePrintedLabel(self), joka muuttaa käyttöliittymässä olevan tekstin `tulostettuLabel` sisällöksi merkkijonon `'Tulostettu'`.
+
+## Varsinaisen ohjelman luominen ja käynnistäminen
+
+```python
+# OHJELMOIDUT SIGNAALIT
+        # ---------------------
+
+        # Kun Tulosa painiketta on klikattu, kutsutaan updatePrintedLabel-metodia
+        self.ui.TulostaPushButton_2.clicked.connect(self.updatePrintedLabel)
+    
+    
+    
+    # OHJELMOIDUT SLOTIT
+    # ------------------
+
+    # Muutetaan tulostettuLabel:n sisältö: teksti ja väri
+    def updatePrintedLabel(self):
+        self.ui.tulostettuLabel.setText('Tulostettu')
+        self.ui.tulostettuLabel.setStyleSheet(u"color: rgb(0, 255, 0);")
+
+    # Avataan MessageBox
+    def openWarning(self):
+        msgBox = QtWidgets.QMessageBox()
+        msgBox.setIcon(QtWidgets.QMessageBox.Critical)
+        msgBox.setWindowTitle('Hirveetä!')
+        msgBox.setText('Jotain kamalaa tapahtui')
+        msgBox.setStandardButtons(QtWidgets.QMessageBox.Ok)
+        msgBox.exec()        
+
+# Luodaan sovellus ja käynnistetään se
+app = QtWidgets.QApplication(sys.argv)
+
+# Luodaan objekti pääikkunalle ja tehdään siitä näkyvä
+window = MainWindow()
+window.show()
+
+app.exec()
+```
+Ensin luodaan `QApplication-vimpain (widget), jolle voidaan tarvittaessa välittää parametreja `sys`-kirjaston avulla. Kun sovellus on luotu, sille tehdään ikkuna luomalla `MainWindow`-luokasta uusi olio, joka yleensä nimetään ikkunaksi `window`. Nimellä ei ole käytännön merkitystä. QT-sovelluksesissa ikkunat ovat näkymättömiä, kunnes ne aktivoidaan `show()`-metodilla. Viimeisenä komentona kutsutaan sovelluksen `exec()`-metodia. Python 3.x versiossa voi käyttää `exec()`-metodia vanhemmissa pitää käyttää `_exec()`-metodia, koska pythonin vanhoissa versioissa exec olik varattu sana.
