@@ -1,0 +1,1 @@
+# Python kielelle käännetty UI-tiedosto
