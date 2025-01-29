@@ -16,3 +16,15 @@ Visual Studio Code -laajennus **Qt for Python** mahdollistaa `.ui`-tiedostojen a
 4. Kuittaa laajennuksen ilmoitusikkuna OK-painikkeella
 
 Jos `_ui.py`-tiedostoa ei muodostu, sen voi myös tehdä komentoriviltä `pyside6-uic tiedosto.ui -o_ui.py`, jossa `tiedosto` on QtDesignerin käyttöliittymätiedoston nimi.
+
+| Tiedosto | Käyttötarkoitus |
+|---|---|
+
+´barcode.py´ | Moduuli, joka muodostaa viivakoodin ja siihen liittyvät tarkisteet. Avaimenperien tulostamiseen.
+´cipher.py´ | Moduuli, jonka funktioiden avulla salataan ja puretaan asetustiedostoissa olevat salasanat
+´dbOperations.py´ | Moduuli, joka mahdollistaa tietojen lukemisen, tallentamisen ja muuttamisen tietokantapalvelimella.
+´identityCheck2.py´ | Moduuli henkilötunnusten oikeellisuuden tarkistamiseen.
+´sound.py´ | Moduuli äänipalautteen antamiseen
+´settings.json´ | Tietokantapalvelimen asetukset on tallennettu JSON-objektiin.
+
+Moduulit on tallennettu kirjastoksi kansioon ´lendingModules´. Jotta kansiota voi käyttää
